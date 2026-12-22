@@ -841,9 +841,8 @@
             const config = getShotConfig(shotsTaken);
             placePlayer(config.dist, config.angleRad);
             updateScoreBoard();
-            // The first shot starts straight away; after that the player chooses when to shoot
-            if (shotsTaken === 0) beginSingleShot();
-            else showReady(lead);
+            // Offer Take Shot and Pause before every shot, including the first and after a restart.
+            showReady(lead);
         }
 
         function beginSingleShot() {
@@ -852,7 +851,7 @@
             else showMessage(`SHOT ${round}`, "#ffffff", `OF ${MAX_SHOTS}`);
         }
 
-        // Single player, between shots: the next spot is set up; TAKE SHOT or PAUSE
+        // Single player, before each shot: the next spot is set up; TAKE SHOT or PAUSE
         function showReady(lead) {
             gameState = 'MENU';
             document.getElementById('power-container').style.display = 'none';
